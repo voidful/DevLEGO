@@ -8,6 +8,11 @@ services:
     environment:
       - USERNAME=devlego
       - PASSWORD=changeme
+      # Match services.sh defaults. Ports remain internal to the Compose network.
+      - ENABLE_CODE_SERVER=${ENABLE_CODE_SERVER:-true}
+      - ENABLE_JUPYTER_LAB=${ENABLE_JUPYTER_LAB:-true}
+      - ENABLE_JUPYTER_NOTEBOOK=${ENABLE_JUPYTER_NOTEBOOK:-true}
+      - ENABLE_TTYD=${ENABLE_TTYD:-true}
       # --- AI coding CLI credentials -------------------------------------
       # Passed through from the host shell or a .env file next to this
       # compose file. The bare "- VAR" form omits the variable from the

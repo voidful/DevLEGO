@@ -57,6 +57,6 @@ RUN usermod -d /user_data $USERNAME
 USER $USERNAME
 WORKDIR /user_data
 ENTRYPOINT /bin/bash
-COPY start.sh /opt/legodev/
+COPY services.sh start.sh /opt/legodev/
 RUN sudo chmod +x /opt/legodev/start.sh
 ENTRYPOINT /opt/legodev/start.sh && /bin/bash

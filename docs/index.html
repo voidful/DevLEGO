@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DevLEGO — assemble your dev environment like LEGO bricks</title>
-<meta name="description" content="DevLEGO is a modular, Docker-based dev environment you assemble like LEGO bricks. Pick the bricks you want, bake them into one GPU-ready container, and reach it from the browser, a web terminal, or SSH.">
+<meta name="description" content="DevLEGO is a modular, Docker-based dev environment you assemble like LEGO bricks. Pick the bricks you want, bake them into one GPU-ready container, and reach it from the browser, a web terminal, or Docker exec.">
 <style>
   :root{
     --blue:#3498db;
@@ -457,7 +457,7 @@
           <span class="new">NEW</span>
         </span>
         <h1 id="hero-title">Assemble your dev environment <span class="accent">like LEGO bricks.</span></h1>
-        <p class="lede">DevLEGO is a modular, Docker-based development environment. Pick the bricks you want, snap them together, and bake them into one GPU-ready container you reach from the browser, a web terminal, or SSH.</p>
+        <p class="lede">DevLEGO is a modular, Docker-based development environment. Pick the bricks you want, snap them together, and bake them into one GPU-ready container you reach from the browser, a web terminal, or Docker exec.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#quickstart">Get Started</a>
           <a class="btn btn-secondary" href="builder.html">Open the Builder</a>
@@ -470,7 +470,7 @@
       </div>
 
       <div class="hero-visual">
-        <div class="hero-card" role="img" aria-label="Illustration of DevLEGO bricks: Code Server on port 38001, JupyterLab on 38002, ttyd on 38004, and an SSH server on 38000, snapped together into one container.">
+        <div class="hero-card" role="img" aria-label="Illustration of DevLEGO bricks: Code Server on port 38001, JupyterLab on 38002, ttyd on 38004, and a local shell with no ports, snapped together into one container.">
           <div class="bar">
             <span class="dots" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></span>
             <span class="ttl">voidful/devlego-1 &mdash; one container, your bricks</span>
@@ -479,7 +479,7 @@
             <div class="stud b"><span class="nm">Code Server</span><span class="pt">:38001</span></div>
             <div class="stud g"><span class="nm">JupyterLab</span><span class="pt">:38002</span></div>
             <div class="stud y"><span class="nm">ttyd terminal</span><span class="pt">:38004</span></div>
-            <div class="stud s"><span class="nm">SSH server</span><span class="pt">:38000</span></div>
+            <div class="stud s"><span class="nm">Local shell</span><span class="pt">exec</span></div>
           </div>
           <div class="foot">
             <span class="tag">Pre-installed</span>
@@ -496,7 +496,7 @@
   <div class="strip-inner">
     <span><span class="ic" aria-hidden="true">&#9632;</span> One Docker image</span>
     <span><span class="ic" aria-hidden="true">&#9632;</span> GPU-ready (NVIDIA base)</span>
-    <span><span class="ic" aria-hidden="true">&#9632;</span> Browser, web terminal &amp; SSH</span>
+    <span><span class="ic" aria-hidden="true">&#9632;</span> Browser, web terminal &amp; shell</span>
     <span><span class="ic" aria-hidden="true">&#9632;</span> MIT licensed</span>
   </div>
 </div>
@@ -507,7 +507,7 @@
     <div class="section-head">
       <span class="eyebrow">What is DevLEGO</span>
       <h2 id="what-title">One container, built from the bricks you pick</h2>
-      <p class="lede">Every tool is a brick: a small shell script in <code>component/</code>. Choose the bricks you want, and DevLEGO bakes them into a single image you open in a browser tab, a web terminal, or over SSH &mdash; all running on a GPU-ready NVIDIA Docker base so your CUDA workloads just work.</p>
+      <p class="lede">Every tool is a brick: a small shell script in <code>component/</code>. Choose the bricks you want, and DevLEGO bakes them into a single image you open in a browser tab, a web terminal, or Docker exec &mdash; all running on a GPU-ready NVIDIA Docker base so your CUDA workloads just work.</p>
     </div>
     <div class="what-grid">
       <article class="card feature">
@@ -521,8 +521,8 @@
         <div class="ico green" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 14h6M8 22h8M12 18v4"/></svg>
         </div>
-        <h3>Reach it anywhere</h3>
-        <p>Full IDEs and notebooks in the browser, a terminal in a tab, plus an always-on SSH server for remote shells and tunneling.</p>
+        <h3>Choose your workspace</h3>
+        <p>Full IDEs and notebooks in the browser, a terminal in a tab, or a shell with no published ports via Docker exec.</p>
       </article>
       <article class="card feature">
         <div class="ico amber" aria-hidden="true">
@@ -541,7 +541,7 @@
     <div class="section-head">
       <span class="eyebrow">The bricks</span>
       <h2 id="comp-title">Pick your components</h2>
-      <p class="lede">The four service bricks default to ON &mdash; disable any with its <code>ENABLE_*</code> environment variable set to <code>false</code>. SSH always runs. The AI CLIs are always installed in every terminal.</p>
+      <p class="lede">The four service bricks default to ON &mdash; disable any with its <code>ENABLE_*</code> environment variable set to <code>false</code>. There is no SSH listener. The AI CLIs are always installed in every terminal.</p>
     </div>
 
     <div class="comp-grid">
@@ -584,11 +584,11 @@
 
       <article class="card comp">
         <div class="comp-top">
-          <div><h3>SSH server</h3></div>
+          <div><h3>Local shell</h3></div>
           <span class="knob k-slate" aria-hidden="true"></span>
         </div>
-        <p class="desc">Remote shell and tunneling. Always on &mdash; there is no toggle to disable it.</p>
-        <span class="port"><span class="lbl">port</span> 38000</span>
+        <p class="desc">Use <code>docker compose exec main bash</code> on a running container. SSH is installed but its daemon is stopped.</p>
+        <span class="port"><span class="lbl">port</span> none</span>
       </article>
 
       <article class="card comp">
@@ -653,7 +653,7 @@
     <div class="legend" aria-hidden="true">
       <span><span class="sw" style="background:var(--blue)"></span> Service brick (browser)</span>
       <span><span class="sw" style="background:var(--green)"></span> Always installed</span>
-      <span><span class="sw" style="background:var(--slate)"></span> Always on</span>
+      <span><span class="sw" style="background:var(--slate)"></span> Local shell</span>
       <span><span class="sw" style="background:var(--red)"></span> AI CLI (new in 0.2.0)</span>
     </div>
   </div>
@@ -732,8 +732,8 @@ OPENAI_API_KEY=sk-...
   <div class="wrap" style="max-width:880px">
     <div class="section-head">
       <span class="eyebrow">Quickstart</span>
-      <h2 id="qs-title">Up and running in five steps</h2>
-      <p class="lede">Copy and paste. Note the Compose V2 syntax &mdash; <code>docker compose</code>, two words.</p>
+      <h2 id="qs-title">Preview your local setup</h2>
+      <p class="lede">Start with the shell-only plan. It requires Bash and opens no ports.</p>
     </div>
 
     <div class="codeblock">
@@ -744,22 +744,19 @@ OPENAI_API_KEY=sk-...
 <pre><code><span class="num">1</span><span class="cmt"># Clone the repo and step in</span>
 <span class="num"> </span><span class="cmd">git</span> clone <span class="url">https://github.com/voidful/DevLEGO.git</span> &amp;&amp; <span class="cmd">cd</span> DevLEGO
 
-<span class="num">2</span><span class="cmt"># Create the Docker network</span>
-<span class="num"> </span><span class="cmd">docker</span> network create devlego
+<span class="num">2</span><span class="cmt"># Preview a shell-only setup</span>
+<span class="num"> </span><span class="cmd">bash</span> services.sh --minimal
 
-<span class="num">3</span><span class="cmt"># Copy the env template (add API keys if you want the AI CLIs authenticated &mdash; optional)</span>
-<span class="num"> </span><span class="cmd">cp</span> .env.example .env
+<span class="num">3</span><span class="cmt"># Compare the shell environment and defaults</span>
+<span class="num"> </span><span class="cmd">bash</span> services.sh
 
-<span class="num">4</span><span class="cmt"># Build and start everything in the background</span>
-<span class="num"> </span><span class="cmd">docker</span> compose up <span class="flag">-d</span> <span class="flag">--build</span>
-
-<span class="num">5</span><span class="cmt"># Open Code Server in your browser &mdash; default password: changeme</span>
-<span class="num"> </span><span class="cmd">open</span> <span class="url">http://localhost:38001</span></code></pre>
+<span class="num">4</span><span class="cmt"># Optional check using Compose without starting containers</span>
+<span class="num"> </span><span class="cmd">docker</span> compose config --quiet</code></pre>
     </div>
 
     <div class="qs-after">
       <span class="open">&#8594;</span>
-      Open <a href="http://localhost:38001" rel="noopener"><strong>http://localhost:38001</strong></a> for Code Server. Default credentials from <code>docker-compose.yml</code>: <code>USERNAME=devlego</code>, <code>PASSWORD=changeme</code> &mdash; change these before exposing it.
+      Base Compose publishes <strong>zero host ports</strong>. Review the GPU, privileges, mounts and credentials in the <a href="https://github.com/voidful/DevLEGO#quickstart">setup guide</a> before building.
     </div>
 
     <div class="qs-after" style="margin-top:10px">
@@ -785,7 +782,7 @@ OPENAI_API_KEY=sk-...
       </article>
       <article class="card cfg c2">
         <span class="file"><span class="tk" aria-hidden="true"></span>ports.sh</span>
-        <p>Host and container port numbers for every service brick &mdash; SSH on <code>38000</code> through ttyd on <code>38004</code>.</p>
+        <p>Container ports for the four services. Pick local host ports separately in the Builder.</p>
       </article>
       <article class="card cfg c3">
         <span class="file"><span class="tk" aria-hidden="true"></span>versions.sh</span>
@@ -793,7 +790,7 @@ OPENAI_API_KEY=sk-...
       </article>
       <article class="card cfg c4">
         <span class="file"><span class="tk" aria-hidden="true"></span>ENABLE_* toggles</span>
-        <p>The four service bricks default to ON. Set any <code>ENABLE_*</code> variable to <code>false</code> to leave that brick out. SSH always runs.</p>
+        <p>The four service bricks default to ON. Set any <code>ENABLE_*</code> variable to <code>false</code> to leave that brick out. There is no SSH listener.</p>
       </article>
     </div>
 
@@ -831,7 +828,7 @@ OPENAI_API_KEY=sk-...
     <div class="ctaband">
       <div class="studs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <h2 id="cta-title">Snap your stack together</h2>
-      <p>Pick the bricks, bake the image, and code from anywhere. Start in five commands, or design your container visually in the Builder.</p>
+      <p>Pick the bricks, bake the image, and code from anywhere. Preview the shell-only setup, or design your container visually in the Builder.</p>
       <div class="hero-cta">
         <a class="btn btn-secondary" href="#quickstart">Get Started</a>
         <a class="btn btn-ghost" href="builder.html">Open the Builder</a>
@@ -855,7 +852,7 @@ OPENAI_API_KEY=sk-...
           <span class="brick" aria-hidden="true"></span>
           <span>Dev<span style="color:var(--blue)">LEGO</span></span>
         </div>
-        <p class="foot-desc">A modular, Docker-based development environment you assemble like LEGO bricks. GPU-ready and reachable from the browser, a web terminal, or SSH.</p>
+        <p class="foot-desc">A modular, Docker-based development environment you assemble like LEGO bricks. GPU-ready and reachable from the browser, a web terminal, or Docker exec.</p>
       </div>
       <div>
         <h4>Project</h4>

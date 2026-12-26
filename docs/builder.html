@@ -69,19 +69,41 @@
   .panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-md);padding:30px 30px 32px}
   .fieldset{padding:22px 0;border-bottom:1px solid var(--line)}
   .fieldset:first-child{padding-top:0}
-  .checks{display:flex;flex-direction:column;gap:12px}
-  .checks label,.inline{display:flex;align-items:flex-start;gap:11px;cursor:pointer;font-size:.98rem;color:var(--ink)}
-  .checks input,.inline input{margin-top:3px;width:17px;height:17px;accent-color:var(--blue);cursor:pointer;flex:0 0 auto}
-  .checks b,.inline b{color:var(--slate)}
-  .note{font-size:.9rem;color:var(--muted);margin:16px 0 0;background:#f6f9fc;border:1px solid var(--line);
-    border-radius:10px;padding:12px 14px}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .grid2 label{display:flex;flex-direction:column;gap:6px;font-size:.86rem;font-weight:600;color:var(--slate)}
-  .grid2 input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:.95rem;
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:#fbfcfe}
-  .grid2 input:focus{outline:2px solid rgba(52,152,219,.4);outline-offset:1px;border-color:var(--blue)}
-  .gen{margin-top:26px}
-
+  .note{font-size:.93rem;color:var(--muted);margin:14px 0 0;overflow-wrap:anywhere}
+  .inline,.service label{display:flex;align-items:center;gap:10px;cursor:pointer}
+  .inline input,.service input[type=checkbox]{width:19px;height:19px;accent-color:#196da2;flex:0 0 auto}
+  .presets{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .presets button{padding:10px 14px;border-radius:10px;background:#edf5fb;color:#175984;
+    border:1px solid #aacfe9;font:inherit;font-weight:650;cursor:pointer}
+  .presets button:hover{background:#dceefb}
+  .service,.head{display:grid;grid-template-columns:1.5fr 1fr 1.15fr;gap:10px;align-items:center;padding:10px 0}
+  .head{color:var(--muted);font-size:.92rem}
+  .service{border-top:1px solid var(--line)}
+  .service input[type=number]{padding:9px;min-width:0;width:100%;font:inherit;border:1px solid #a7b9c9;border-radius:8px}
+  .service input:disabled{background:#f4f6f8;color:#747d85}
+  .service input[aria-invalid=true]{border:2px solid #ad271c}
+  .service output{overflow-wrap:anywhere;color:#175984;font-size:.95rem}
+  .service.off output{color:var(--muted)}
+  #summary{font-weight:700;color:var(--slate)}
+  #errors{color:#a42418;font-weight:650}
+  #errors:empty,#copyStatus:empty{display:none}
+  .btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #175984;outline-offset:3px}
+  .panel code{overflow-wrap:anywhere;color:#185a88}
+  .panel .codeblock pre code{display:block;color:var(--code-ink);background:transparent;border:0;
+    font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+  .panel .copy-btn,.panel .lbl{color:#dceaf7}
+  .copy-btn:disabled{opacity:.55;cursor:default}
+  .builder-wrap .eyebrow,.builder-wrap .back,.builder-wrap .lede a{color:#175984}
+  @media(max-width:570px){
+    .builder-wrap{padding:20px 14px 40px}.head,.dots{display:none}
+    .service{grid-template-columns:1fr 1fr}
+    .service label{grid-column:1/-1}
+    .service output::before{content:'Container ';font-size:.85em}
+    .service.off output::before{content:''}
+    .panel .codeblock pre{padding:12px}
+    .panel .codeblock .lbl{margin:0}
+    .inline{align-items:flex-start}
+  }
   /* code output */
   .codeblock{background:var(--code-bg);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md);
     border:1px solid #1a242f;margin-top:24px}
@@ -101,7 +123,6 @@
 
   @media (max-width:640px){
     .nav-links a:not(.nav-cta){display:none}
-    .grid2{grid-template-columns:1fr}
     .panel{padding:22px 18px 24px}
   }
 </style>
@@ -129,114 +150,132 @@
   <div class="builder-head">
     <span class="eyebrow">Builder</span>
     <h1>DevLEGO Builder</h1>
-    <p class="lede">Select the bricks and ports you want, then copy the generated <code>docker run</code> command. Prefer Compose? Follow the <a href="index.html#quickstart">Quickstart</a> instead.</p>
+    <p class="lede">Preview your local services before running Docker. Change the host ports here or choose a shell with no published ports.</p>
   </div>
 
   <div class="panel">
-    <section class="fieldset">
-      <h2>Components</h2>
-      <div class="checks">
-        <label><input type="checkbox" id="enableCodeServer" checked> <span><b>Code Server</b> &mdash; VS Code in the browser <code>:38001</code></span></label>
-        <label><input type="checkbox" id="enableJupyterLab" checked> <span><b>JupyterLab</b> <code>:38002</code></span></label>
-        <label><input type="checkbox" id="enableJupyterNotebook" checked> <span><b>Jupyter Notebook</b> <code>:38003</code></span></label>
-        <label><input type="checkbox" id="enableTtyd" checked> <span><b>ttyd</b> &mdash; full terminal in a browser tab <code>:38004</code></span></label>
+    <noscript>This preview requires JavaScript. Run <code>bash services.sh --minimal</code> from a local checkout for the shell-only plan.</noscript>
+    <section class="fieldset" aria-labelledby="services">
+      <h2 id="services">Services and host ports</h2>
+      <div class="presets">
+        <button type="button" id="minimal">Shell only</button>
+        <button type="button" id="defaults">Reset defaults</button>
       </div>
-      <p class="note">&#129521; <b>Claude Code</b> and <b>Codex</b> CLIs are pre-installed in every build &mdash; no port, no toggle. An <b>SSH server</b> always runs on <code>:38000</code>.</p>
-    </section>
-
-    <section class="fieldset">
-      <h2>Ports</h2>
-      <div class="grid2">
-        <label>SSH Port <input type="number" id="sshPort" value="38000"></label>
-        <label>Code Server Port <input type="number" id="codeServerPort" value="38001"></label>
-        <label>JupyterLab Port <input type="number" id="jupyterLabPort" value="38002"></label>
-        <label>Jupyter Notebook Port <input type="number" id="jupyterNotebookPort" value="38003"></label>
-        <label>ttyd Port <input type="number" id="ttydPort" value="38004"></label>
+      <div class="head" aria-hidden="true"><span>Enabled</span><span>Host port</span><span>Container port</span></div>
+      <div id="rows"></div>
+      <div role="status" aria-live="polite">
+        <p id="summary"></p>
+        <p id="errors"></p>
       </div>
+      <p class="note">Enabled ports bind to <code>127.0.0.1</code>. Check that the chosen ports are free on your host. The image installs SSH tools, but its entrypoint does not start an SSH server.</p>
     </section>
 
-    <section class="fieldset">
-      <h2>AI CLI keys</h2>
-      <label class="inline"><input type="checkbox" id="includeKeys" checked> <span>Pass <code>ANTHROPIC_API_KEY</code> and <code>OPENAI_API_KEY</code> from your shell into the container</span></label>
-      <p class="note">Uses the bare <code>-e VAR</code> form &mdash; if a variable isn't set in your shell, Docker simply doesn't pass it in.</p>
+    <section class="fieldset" aria-labelledby="keys">
+      <h2 id="keys">Optional AI CLI keys</h2>
+      <label class="inline"><input type="checkbox" id="includeKeys"><span>Forward <code>ANTHROPIC_API_KEY</code> and <code>OPENAI_API_KEY</code> from the host shell.</span></label>
+      <p class="note">Claude Code and Codex are installed even in shell-only mode. Neither requires a published port. This page reads no keys.</p>
     </section>
 
-    <button class="btn btn-primary gen" type="button" onclick="generateCommand()">Generate command</button>
-
-    <div class="codeblock" id="outputWrap" hidden>
+    <h2 style="margin-top:24px">Run your local build</h2>
+    <p class="note">Review the credentials in <code>docker-compose.yml</code> before building. From the checkout, run <code>docker compose -p devlego build main</code> to build <code>devlego-main</code>. The command below uses a named volume, separate from Compose's <code>./data</code>. It starts a standalone container, without the Compose GPU reservation.</p>
+    <div class="codeblock" id="outputWrap">
       <div class="ch">
         <span class="dots" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></span>
         <span class="lbl">docker run</span>
-        <button type="button" class="copy-btn" id="copyBtn" aria-label="Copy command to clipboard">Copy</button>
+        <button type="button" class="copy-btn" id="copyBtn" disabled aria-label="Copy command to clipboard">Copy</button>
       </div>
 <pre><code id="output"></code></pre>
     </div>
+    <p role="status" id="copyStatus"></p>
+    <p class="note">Once running, enter the shell with <code>docker exec -it devlego bash</code>. The <a href="index.html#quickstart">base Compose setup</a> publishes zero host ports, even with all services enabled.</p>
   </div>
 </main>
 
 <script>
-  function byId(id){ return document.getElementById(id); }
+  const byId = id => document.getElementById(id);
+  const services = [
+    ['CodeServer', 'Code Server', 'ENABLE_CODE_SERVER', 38001],
+    ['JupyterLab', 'JupyterLab', 'ENABLE_JUPYTER_LAB', 38002],
+    ['JupyterNotebook', 'Jupyter Notebook', 'ENABLE_JUPYTER_NOTEBOOK', 38003],
+    ['Ttyd', 'ttyd', 'ENABLE_TTYD', 38004],
+  ].map(([id, name, flag, target]) => {
+    const row = document.createElement('div');
+    row.className = 'service';
+    row.innerHTML = `<label><input type="checkbox" id="enable${id}" checked>${name}</label>
+      <input type="number" min="1" max="65535" step="1" inputmode="numeric"
+        aria-label="${name} host port" aria-describedby="errors" value="${target}"
+        id="${id[0].toLowerCase() + id.slice(1)}Port">
+      <output aria-label="${name} container port"></output>`;
+    byId('rows').appendChild(row);
+    const [toggle, port] = row.querySelectorAll('input');
+    return {row, name, flag, target, toggle, port};
+  });
 
-  function generateCommand(){
-    var enableCodeServer = byId('enableCodeServer').checked;
-    var enableJupyterLab = byId('enableJupyterLab').checked;
-    var enableJupyterNotebook = byId('enableJupyterNotebook').checked;
-    var enableTtyd = byId('enableTtyd').checked;
-    var includeKeys = byId('includeKeys').checked;
-
-    var sshPort = byId('sshPort').value || '38000';
-    var codeServerPort = byId('codeServerPort').value || '38001';
-    var jupyterLabPort = byId('jupyterLabPort').value || '38002';
-    var jupyterNotebookPort = byId('jupyterNotebookPort').value || '38003';
-    var ttydPort = byId('ttydPort').value || '38004';
-
-    var lines = ['docker run -d', '--name devlego', '--privileged'];
-
-    if(!enableCodeServer) lines.push('-e ENABLE_CODE_SERVER=false');
-    if(!enableJupyterLab) lines.push('-e ENABLE_JUPYTER_LAB=false');
-    if(!enableJupyterNotebook) lines.push('-e ENABLE_JUPYTER_NOTEBOOK=false');
-    if(!enableTtyd) lines.push('-e ENABLE_TTYD=false');
-
-    if(includeKeys){
-      lines.push('-e ANTHROPIC_API_KEY');
-      lines.push('-e OPENAI_API_KEY');
+  function preview() {
+    const used = new Map(), errors = [];
+    const lines = ['docker run -d', '--name devlego'];
+    let enabled = 0;
+    for (const service of services) {
+      const {row, name, flag, target, toggle, port} = service;
+      const on = toggle.checked;
+      port.disabled = !on;
+      port.setAttribute('aria-invalid', 'false');
+      row.classList.toggle('off', !on);
+      row.querySelector('output').textContent = on ? '→ ' + target : 'Off';
+      lines.push(`-e ${flag}=${on}`);
+      if (!on) continue;
+      enabled++;
+      const n = Number(port.value);
+      if (!/^[0-9]+$/.test(port.value) || n < 1 || n > 65535) {
+        errors.push(`${name} needs a whole host port from 1 to 65535.`);
+        port.setAttribute('aria-invalid', 'true');
+      } else if (used.has(n)) {
+        const previous = used.get(n);
+        errors.push(`${name} and ${previous.name} both use port ${n}. Choose different host ports.`);
+        previous.port.setAttribute('aria-invalid', 'true');
+        port.setAttribute('aria-invalid', 'true');
+      } else {
+        used.set(n, service);
+        lines.push(`-p 127.0.0.1:${n}:${target}`);
+      }
     }
-
-    lines.push('-p ' + sshPort + ':22');
-    if(enableCodeServer) lines.push('-p ' + codeServerPort + ':38001');
-    if(enableJupyterLab) lines.push('-p ' + jupyterLabPort + ':38002');
-    if(enableJupyterNotebook) lines.push('-p ' + jupyterNotebookPort + ':38003');
-    if(enableTtyd) lines.push('-p ' + ttydPort + ':38004');
-
-    lines.push('-v $(pwd)/data:/user_data');
-    lines.push('voidful/devlego-1');
-
-    byId('output').textContent = lines.join(' \\\n  ');
-    byId('outputWrap').hidden = false;
+    if (byId('includeKeys').checked) lines.push('-e ANTHROPIC_API_KEY', '-e OPENAI_API_KEY');
+    lines.push('-v devlego-data:/user_data', 'devlego-main');
+    byId('errors').textContent = errors.join(' ');
+    byId('summary').textContent = errors.length ? 'Fix the ports to generate a command.' :
+      enabled ? `${enabled} service${enabled === 1 ? '' : 's'} · ${enabled} host port${enabled === 1 ? '' : 's'} on 127.0.0.1` :
+      'Shell only · 0 services · 0 host ports';
+    byId('output').textContent = errors.length ? '' : lines.join(' \\\n  ');
+    byId('copyBtn').disabled = errors.length > 0;
+    byId('copyStatus').textContent = '';
   }
 
-  (function(){
-    var btn = byId('copyBtn');
-    function fallbackCopy(text, done){
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.setAttribute('readonly','');
-      ta.style.position = 'absolute'; ta.style.left = '-9999px';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch(e){ /* no-op */ }
-      document.body.removeChild(ta);
+  function preset(on) {
+    for (const {toggle, port, target} of services) {
+      toggle.checked = on;
+      port.value = target;
     }
-    btn.addEventListener('click', function(){
-      var text = byId('output').textContent;
-      if(!text) return;
-      var done = function(){
-        btn.textContent = 'Copied!'; btn.classList.add('copied');
-        setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800);
-      };
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
-      } else { fallbackCopy(text, done); }
-    });
-  })();
+    byId('includeKeys').checked = false;
+    preview();
+  }
+
+  byId('minimal').addEventListener('click', () => preset(false));
+  byId('defaults').addEventListener('click', () => preset(true));
+  document.querySelector('.panel').addEventListener('input', preview);
+  byId('copyBtn').addEventListener('click', async () => {
+    const text = byId('output').textContent;
+    if (!text) return;
+    let message;
+    try {
+      await navigator.clipboard.writeText(text);
+      message = 'Command copied.';
+    } catch {
+      message = 'Clipboard unavailable. Select the command and copy it manually.';
+    }
+    if (text === byId('output').textContent) byId('copyStatus').textContent = message;
+  });
+  window.addEventListener('pageshow', preview);
+  preview();
 </script>
 </body>
 </html>
