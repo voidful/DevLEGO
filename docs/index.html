@@ -7,11 +7,11 @@
 <meta name="description" content="DevLEGO is a modular, Docker-based dev environment you assemble like LEGO bricks. Pick the bricks you want, bake them into one GPU-ready container, and reach it from the browser, a web terminal, or Docker exec.">
 <style>
   :root{
-    --blue:#3498db;
-    --blue-hover:#2980b9;
+    --blue:#156fa7;
+    --blue-hover:#105584;
     --slate:#2c3e50;
     --bg:#f4f4f9;
-    --red:#e74c3c;
+    --red:#c43d30;
     --yellow:#f1c40f;
     --green:#2ecc71;
     --ink:#1f2a36;
@@ -28,7 +28,7 @@
     --maxw:1120px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:82px}
   body{
     margin:0;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -86,14 +86,15 @@
   .brand span{color:var(--slate)}
   .brand b{color:var(--blue);font-weight:800}
   .nav-links{display:flex;gap:6px;margin-left:auto;align-items:center}
-  .nav-links a{
+  .nav-links a:not(.nav-cta){
     color:var(--muted);font-weight:600;font-size:.94rem;padding:8px 12px;border-radius:8px;
   }
-  .nav-links a:hover{color:var(--slate);background:rgba(52,152,219,.08)}
+  .nav-links a:not(.nav-cta):hover{color:var(--slate);background:rgba(52,152,219,.08)}
   .nav-cta{
     display:inline-flex;align-items:center;gap:7px;background:var(--slate);color:#fff;
     padding:9px 16px;border-radius:9px;font-weight:700;font-size:.92rem;
   }
+  .nav-cta:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
   .nav-cta:hover{background:#1f2d3a;color:#fff}
   .nav-toggle{display:none;margin-left:auto;background:none;border:1px solid var(--line);
     border-radius:9px;width:42px;height:40px;cursor:pointer;color:var(--slate);font-size:1.3rem;line-height:1}
@@ -167,17 +168,18 @@
   }
   .stud::before{left:14px}.stud::after{left:32px}
   .stud .nm{font-weight:700;font-size:.92rem;line-height:1.15}
-  .stud .pt{font-size:.76rem;opacity:.9;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin-top:2px}
+  .stud .pt{font-size:.8rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin-top:2px}
   .stud.b{background:var(--blue)}
-  .stud.g{background:var(--green)}
-  .stud.y{background:#e0b40f}
+  .stud.g{background:#11764c}
+  .stud.y{background:#f1c40f;color:var(--ink)}
   .stud.r{background:var(--red)}
   .stud.s{background:var(--slate)}
+  .hero-card .port-note{margin:0;padding:0 18px 15px;font-size:.86rem;color:var(--muted)}
   .hero-card .foot{
     border-top:1px solid var(--line);padding:13px 18px;background:#fbfcfe;display:flex;
     align-items:center;gap:10px;font-size:.82rem;color:var(--muted);
   }
-  .hero-card .foot .tag{background:#eef5fb;color:var(--blue-hover);font-weight:700;border-radius:7px;padding:3px 9px;font-size:.76rem}
+  .hero-card .foot .tag{white-space:nowrap;background:#eef5fb;color:var(--blue-hover);font-weight:700;border-radius:7px;padding:3px 9px;font-size:.76rem}
 
   /* ---- trust strip ---- */
   .strip{border-bottom:1px solid var(--line);background:#fff}
@@ -195,6 +197,7 @@
 
   /* ---- what is ---- */
   .what-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+  .feature,.ai-card,.brick-howto>*{min-width:0;overflow-wrap:anywhere}
   .feature{padding:28px 24px}
   .feature .ico{
     width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;
@@ -260,8 +263,8 @@
   }
   .ai-card p{color:#c5d2de;font-size:.96rem;margin:0 0 14px}
   .ai-card ul{margin:0;padding-left:0;list-style:none}
-  .ai-card li{display:flex;gap:9px;align-items:flex-start;font-size:.93rem;color:#d4dee8;margin-bottom:7px}
-  .ai-card li .ck{color:var(--green);flex:0 0 auto;margin-top:3px}
+  .ai-card li{position:relative;padding-left:1.5em;font-size:.93rem;color:#d4dee8;margin-bottom:7px}
+  .ai-card li .ck{color:var(--green);position:absolute;left:0}
   .ai-keys{
     background:#2a3a4a;border:1px solid #415368;border-radius:var(--radius);padding:24px 26px;
   }
@@ -395,7 +398,7 @@
     .brick-howto{grid-template-columns:1fr;gap:22px}
     .foot-grid{grid-template-columns:1fr 1fr;gap:28px}
   }
-  @media (max-width:720px){
+  @media (max-width:880px){
     .nav-links{
       display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:2px;
       background:#fff;border-bottom:1px solid var(--line);padding:14px 18px;box-shadow:var(--shadow-md);
@@ -404,6 +407,8 @@
     .nav-links a{padding:11px 12px}
     .nav-cta{align-self:flex-start;margin-top:6px}
     .nav-toggle{display:inline-flex;align-items:center;justify-content:center}
+  }
+  @media (max-width:720px){
     .section{padding:62px 0}
     .what-grid{grid-template-columns:1fr}
     .comp-grid{grid-template-columns:1fr}
@@ -414,6 +419,7 @@
   }
   @media (max-width:460px){
     .stud-grid{grid-template-columns:1fr}
+    .hero-card .foot{align-items:flex-start;flex-direction:column;gap:6px}
     .foot-grid{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){
@@ -470,17 +476,18 @@
       </div>
 
       <div class="hero-visual">
-        <div class="hero-card" role="img" aria-label="Illustration of DevLEGO bricks: Code Server on port 38001, JupyterLab on 38002, ttyd on 38004, and a local shell with no ports, snapped together into one container.">
+        <div class="hero-card" role="img" aria-label="Default container ports: Code Server 38001, JupyterLab 38002, Jupyter Notebook 38003 and ttyd 38004. Base Compose publishes no host ports. The local shell uses Docker exec.">
           <div class="bar">
             <span class="dots" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></span>
-            <span class="ttl">voidful/devlego-1 &mdash; one container, your bricks</span>
+            <span class="ttl">Default container ports</span>
           </div>
           <div class="stud-grid">
             <div class="stud b"><span class="nm">Code Server</span><span class="pt">:38001</span></div>
             <div class="stud g"><span class="nm">JupyterLab</span><span class="pt">:38002</span></div>
-            <div class="stud y"><span class="nm">ttyd terminal</span><span class="pt">:38004</span></div>
-            <div class="stud s"><span class="nm">Local shell</span><span class="pt">exec</span></div>
+            <div class="stud y"><span class="nm">Jupyter Notebook</span><span class="pt">:38003</span></div>
+            <div class="stud s"><span class="nm">ttyd terminal</span><span class="pt">:38004</span></div>
           </div>
+          <p class="port-note">Base Compose publishes no host ports. Use Docker exec for a local shell.</p>
           <div class="foot">
             <span class="tag">Pre-installed</span>
             Claude Code &middot; Codex &middot; Conda &middot; uv &middot; git
@@ -850,7 +857,7 @@ OPENAI_API_KEY=sk-...
       <div>
         <div class="foot-brand">
           <span class="brick" aria-hidden="true"></span>
-          <span>Dev<span style="color:var(--blue)">LEGO</span></span>
+          <span>Dev<span style="color:#83cffb">LEGO</span></span>
         </div>
         <p class="foot-desc">A modular, Docker-based development environment you assemble like LEGO bricks. GPU-ready and reachable from the browser, a web terminal, or Docker exec.</p>
       </div>

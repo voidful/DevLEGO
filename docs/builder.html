@@ -7,7 +7,7 @@
 <meta name="description" content="Pick your DevLEGO components and ports, then copy a ready-to-paste docker run command.">
 <style>
   :root{
-    --blue:#3498db;--blue-hover:#2980b9;--slate:#2c3e50;--bg:#f4f4f9;
+    --blue:#156fa7;--blue-hover:#105584;--slate:#2c3e50;--bg:#f4f4f9;
     --red:#e74c3c;--yellow:#f1c40f;--green:#2ecc71;
     --ink:#1f2a36;--muted:#5d6b7a;--line:#e3e8ef;
     --code-bg:#23303f;--code-ink:#e8edf2;
@@ -48,10 +48,11 @@
   .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.18rem;color:var(--slate)}
   .brand b{color:var(--blue)}
   .nav-links{display:flex;gap:6px;margin-left:auto;align-items:center}
-  .nav-links a{color:var(--muted);font-weight:600;font-size:.94rem;padding:8px 12px;border-radius:8px}
-  .nav-links a:hover{color:var(--slate);background:rgba(52,152,219,.08)}
-  .nav-cta{background:var(--slate);color:#fff !important;padding:9px 16px;border-radius:9px;font-weight:700;font-size:.92rem}
-  .nav-cta:hover{background:#1f2d3a}
+  .nav-links a:not(.nav-cta){color:var(--muted);font-weight:600;font-size:.94rem;padding:8px 12px;border-radius:8px}
+  .nav-links a:not(.nav-cta):hover{color:var(--slate);background:rgba(52,152,219,.08)}
+  .nav-cta{background:var(--slate);color:#fff;padding:9px 16px;border-radius:9px;font-weight:700;font-size:.92rem}
+  .nav-cta:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+  .nav-cta:hover{background:#1f2d3a;color:#fff}
 
   /* buttons */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:1rem;
