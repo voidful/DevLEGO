@@ -11,6 +11,8 @@
 
 ---
 
+[Documentation](docs) · [Python package](pyproject.toml) · [Tests](tests) · [Compose configuration](docker-compose.yml)
+
 ## What is the smallest local setup?
 
 **Shell only.** With all four service flags off, the entrypoint starts no
